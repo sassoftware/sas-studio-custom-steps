@@ -10,7 +10,7 @@ Open file formats such as [Parquet](https://parquet.apache.org) offer benefits o
 
 ### Features
 1. Ingest CSV with or without headers.
-2. Ingest CSV from 3 source areas: SAS Server, S3 buckets and URLs
+2. Ingest CSV from 4 source areas: SAS Server, S3 buckets, Azure blob storage or Azure Data Lake Storage (ADLS) locations, and URLs.
 3. Save to Parquet on file system.
 4. Save rejected records for downstream exception code if needed.
 5. Unify multiple schemas if required
@@ -64,16 +64,23 @@ Important - check the following prerequisites for S3
 
   A standard way is to set options through option set=VAR=VALUE; SAS statements. Refer this [page](./extras/AWS_Credentials.md) for more details.
 
+#### Azure Bucket Options:
+==========================
+
+5. Azure Blob Storage options: Provide the fully qualified path to your file or folder containing CSVs in Azure Blob Storage or ADLS.
+
+Access to Azure resources is authenticated using Service Principal credentials made available to the credential chain. One way is to define environmental variables like AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_CLIENT_SECRET upstream.
+
 #### URL (file hosted on the web) options:
 ============================
 
-5. URL path (text field): Provide the full path to a single CSV file on the web.  Do not include a glob (*) pattern. The CSV file pattern field is automatically hidden when you use this option.
+6. URL path (text field): Provide the full path to a single CSV file on the web.  Do not include a glob (*) pattern. The CSV file pattern field is automatically hidden when you use this option.
 
 ----
 
-6. File pattern (text field, default *.csv): A glob pattern which may include wildcards describing source CSV files
+7. File pattern (text field, default *.csv): A glob pattern which may include wildcards describing source CSV files
 
-7. CSV first line has headers (checkbox, optional): indicate whether the first row of the CSV file contains column headers. Enabled by default.
+8. CSV first line has headers (checkbox, optional): indicate whether the first row of the CSV file contains column headers. Enabled by default.
 
 
 ### Target Parameters 
@@ -101,8 +108,8 @@ This step is part of the `sas-studio-custom-steps` collection. Follow the reposi
 ## Change Log
 
 Reflects most recent update. For previous updates, refer detailed changelog [here](./extras/CHANGELOG.md).
-- Version: 1.0.0 (23NOV2026)
-    - Version 1.0.0 with multiple source options, read options and target specification.
+- Version: 1.1.0 (11DEC2026)
+    - Added option for ingest from Azure Blob Storage and Azure Data Lake Storage
 
 ---
 ## Contact
