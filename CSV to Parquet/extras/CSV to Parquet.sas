@@ -8,16 +8,29 @@ Input Parameters:
 - csv_folder_path: if input_file_location is "folder", full path to the folder containing source CSV files (macro variable)
 - csv_file_pattern: A glob pattern which may include wildcards describing source CSV files (macro variable)
 - s3_path: If input_file_location is "s3", full path to the S3 bucket containing source CSV files (macro variable)
+- azure_path: If input_file_location is "azure", full path to the Azure container or ADLS endpoint containing source CSV files (macro variable)
 - url_path: If input_file_location is "web", full URL path to the source CSV file (macro variable)
 - has_headers: Boolean (TRUE/FALSE) indicating if the CSV has a header row (macro variable)
 
 Prerequisites for S3 ingestion:
 - Ensure you have set the following environmental variables to hold S3 bucket credentials.  These are identified by 
-  the credential_chain provider in DuckDB automatically.  At a minimum,
+  the credential_chain provider in DuckDB automatically.  
+- You may use compute context configuration or option statements like option set=var=value; in pre-code.
+- At a minimum,
   - AWS_ACCESS_KEY_ID
   - AWS_SECRET_ACCESS_KEY
   and if you're using short-term tokens for the session, 
   - AWS_SESSION_TOKEN
+
+Prerequisites for ADLS / Azure blob storage ingestion:
+- Access to Azure resources is authenticated using Service Principal credentials made available to the credential chain. 
+- One way is to define the following environmental variables upstream
+- You may use compute context configuration or option statements like option set=var=value; in pre-code.
+- The following is one set of environmental variables that can be used:
+  - AZURE_CLIENT_ID
+  - AZURE_TENANT_ID 
+  - AZURE_CLIENT_SECRET 
+  Refer DuckDB documentation on the Azure extension and Azure documentation on Service Principals for more details.
 
   (A standard way is to set options through option set=VAR=VALUE; SAS statements)
 
@@ -32,7 +45,7 @@ If you do choose to save rejects,
 - rejects_scan_table: Table containing metadata about the rejected records.
 
 Created: Sundaresh Sankaran
-Version: 1.0.0 (23NOV2026)
+Version: 1.1.0 (11DEC2026)
 ************************************************************************/;
 
 /* -----------------------------------------------------------------------------------------*
@@ -61,6 +74,10 @@ Version: 1.0.0 (23NOV2026)
     %end;
     %else %if "&input_file_location."="s3" %then %do;
         %let s3_path = &s3_path.;      
+        %let csv_file_pattern = &csv_file_pattern.;               /* e.g., 's3://bucket-name/path/' */
+    %end;
+   %else %if "&input_file_location."="azure" %then %do;
+        %let azure_path = &azure_path.;      
         %let csv_file_pattern = &csv_file_pattern.;               /* e.g., 's3://bucket-name/path/' */
     %end;
     %else %if "&input_file_location."="web" %then %do;
@@ -293,6 +310,31 @@ Version: 1.0.0 (23NOV2026)
 
       %end;
 
+      %else %if "&input_file_location."="azure" %then %do;
+         %put NOTE: Input file location is an Azure blob storage container or ADLS.;
+         %put NOTE: Step 2.2.1 - Create secret to credentials  FOR Azure environment.;
+         proc sql;
+            connect using dukonce;
+            execute(
+               INSTALL httpfs;
+               LOAD httpfs;
+               INSTALL azure;
+               LOAD azure;
+
+
+               CREATE OR REPLACE SECRET azure_read (
+                  TYPE AZURE,
+                  PROVIDER credential_chain
+               );
+
+            ) by dukonce;
+            disconnect from dukonce;
+         quit;
+         %let file_path=&azure_path.;
+         %put NOTE: Extracted file path is &file_path.;
+
+      %end;
+
       %else %if "&input_file_location."="web" %then %do;
          %put NOTE: Input file location is a web URL.;
          %put NOTE: Step 2.3.1 - Load extensions to readd from http file systems.;
@@ -310,7 +352,7 @@ Version: 1.0.0 (23NOV2026)
          %let _duckdb_error_flag=1;
          %put ERROR: Please select a valid input file location (folder, s3, or web). ;
          data _null_;
-            call symputx("_duckdb_error_desc", "&_duckdb_error_desc. <-> Please select a valid input file location (folder, s3, or web).");
+            call symputx("_duckdb_error_desc", "&_duckdb_error_desc. <-> Please select a valid input file location (folder, S3, Azure or web).");
          run;
       
       %end;
@@ -393,6 +435,33 @@ Version: 1.0.0 (23NOV2026)
          %end;
 
          %let file_path=&s3_path.;
+      %end;
+
+      %if "&input_file_location."="azure" %then %do;
+         %if "&csv_file_pattern." = "" %then %do;
+            %let csv_file_pattern = %str(*.csv);
+         %end;
+         %let htap = %sysfunc(reverse(&azure_path.));
+         /* Adjust the Azure path to remove a trailing slash */;
+         %if "%substr(&htap.,1,1)"="/" %then %do;
+            %let azure_path=%substr(&azure_path.,1,%length(&azure_path.)-1);
+            %let htap=%sysfunc(reverse(&azure_path.));
+            %put NOTE: The trailing slash in the Azure path has been removed to facilitate proper path formation.;
+         %end;
+         %let possible_extension = %sysfunc(scan("&htap.",1,"."));
+         %put %length(&possible_extension.);
+         %put %length(&htap.);
+         %if %length(&possible_extension.) = %length(&htap.) %then %do;
+            /* kept blank for a do-nothing, but can change later*/;
+         %end;
+         %else %do;
+         /* This condition is a strong (but not comprehensive) indication of an extension used in the file path */;
+            %let slash=;
+            %let csv_file_pattern=;
+            %put NOTE: The CSV file pattern and artificial trailing forward slash have been removed due to a strong indication of an extension used in the file path.;
+         %end;
+
+         %let file_path=&azure_path.;
       %end;
       
       %if "&input_file_location."="web" %then %do;
