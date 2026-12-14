@@ -14,11 +14,23 @@ Input Parameters:
 
 Prerequisites for S3 ingestion:
 - Ensure you have set the following environmental variables to hold S3 bucket credentials.  These are identified by 
-  the credential_chain provider in DuckDB automatically.  At a minimum,
+  the credential_chain provider in DuckDB automatically.  
+- You may use compute context configuration or option statements like option set=var=value; in pre-code.
+- At a minimum,
   - AWS_ACCESS_KEY_ID
   - AWS_SECRET_ACCESS_KEY
   and if you're using short-term tokens for the session, 
   - AWS_SESSION_TOKEN
+
+Prerequisites for ADLS / Azure blob storage ingestion:
+- Access to Azure resources is authenticated using Service Principal credentials made available to the credential chain. 
+- One way is to define the following environmental variables upstream
+- You may use compute context configuration or option statements like option set=var=value; in pre-code.
+- The following is one set of environmental variables that can be used:
+  - AZURE_CLIENT_ID
+  - AZURE_TENANT_ID 
+  - AZURE_CLIENT_SECRET 
+  Refer DuckDB documentation on the Azure extension and Azure documentation on Service Principals for more details.
 
   (A standard way is to set options through option set=VAR=VALUE; SAS statements)
 

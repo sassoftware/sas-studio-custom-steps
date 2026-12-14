@@ -71,6 +71,8 @@ Important - check the following prerequisites for S3
 
 Access to Azure resources is authenticated using Service Principal credentials made available to the credential chain. One way is to define environmental variables like AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_CLIENT_SECRET upstream.
 
+Read [this](./extras/Azure_Blob_Credentials.md#environment-variables-for-the-azure-credential-chain) for more.
+
 #### URL (file hosted on the web) options:
 ============================
 
@@ -98,7 +100,7 @@ Access to Azure resources is authenticated using Service Principal credentials m
 1. [Writing Parquet files using DuckDB](https://duckdb.org/docs/2.0/data/parquet/overview)
 2. [Reading CSV using DuckDB](https://duckdb.org/docs/2.0/guides/file_formats/csv_import)
 3. [SAS/Access Interface to DuckDB](https://go.documentation.sas.com/doc/en/pgmsascdc/v_080/acreldb/p1fekl0cwbnzcmn1026kzjequme4.htm)
-
+4. [DuckDB Azure Extension](https://duckdb.org/docs/2.0/core_extensions/azure)
 ---
 ## Installation & Notes
 
