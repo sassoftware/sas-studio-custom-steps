@@ -68,7 +68,7 @@ Important - check the following prerequisites for S3
   and if you're using short-term tokens for the session, 
   - AWS_SESSION_TOKEN
 
-  A standard way is to set options through option set=VAR=VALUE; SAS statements. Refer this [page](./extras/AWS_Credentials.md) for more details.
+  A standard way is to set options through option set=VAR=VALUE; SAS statements. Refer this [page](https://github.com/sassoftware/sas-studio-custom-steps/tree/main/CSV%20to%20Parquet/extras/AWS_Credentials.md) for more details.
 
 #### Azure Bucket Options:
 ==========================
@@ -77,7 +77,7 @@ Important - check the following prerequisites for S3
 
 Access to Azure resources is authenticated using Service Principal credentials made available to the credential chain. One way is to define environmental variables like AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_CLIENT_SECRET upstream.
 
-Read [this](./extras/Azure_Blob_Credentials.md#environment-variables-for-the-azure-credential-chain) for more.
+Read [this](https://github.com/sassoftware/sas-studio-custom-steps/tree/main/CSV%20to%20Parquet/extras/Azure_Blob_Credentials.md#environment-variables-for-the-azure-credential-chain) for more.
 
 #### URL (file hosted on the web) options:
 ============================
@@ -116,7 +116,7 @@ This step is part of the `sas-studio-custom-steps` collection. Follow the reposi
 ---
 ## Change Log
 
-Reflects most recent update. For previous updates, refer detailed changelog [here](./extras/CHANGELOG.md).
+Reflects most recent update. For previous updates, refer detailed changelog [here](https://github.com/sassoftware/sas-studio-custom-steps/tree/main/CSV%20to%20Parquet/extras/CHANGELOG.md).
 - Version: 1.1.0 (31DEC2026)
     - Added option for ingest from Azure Blob Storage and Azure Data Lake Storage
 
