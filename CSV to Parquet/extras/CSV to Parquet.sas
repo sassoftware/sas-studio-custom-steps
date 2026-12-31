@@ -45,7 +45,7 @@ If you do choose to save rejects,
 - rejects_scan_table: Table containing metadata about the rejected records.
 
 Created: Sundaresh Sankaran
-Version: 1.1.0 (11DEC2026)
+Version: 1.1.0 (31DEC2026)
 ************************************************************************/;
 
 /* -----------------------------------------------------------------------------------------*
@@ -84,7 +84,7 @@ Version: 1.1.0 (11DEC2026)
         %let url_path = &url_path.;                              /* e.g., 'https://example.com/data/input.csv' */
     %end;
     %else %do;
-        %put ERROR: Invalid input_file_location specified. Please choose 'folder', 's3', or 'web'.;
+        %put ERROR: Invalid input_file_location specified. Please choose 'folder', 's3', 'azure' or 'web'.;
     %end;
 %mend dependent_macrovars_setting;
 
@@ -421,10 +421,11 @@ Version: 1.1.0 (11DEC2026)
             %let htap=%sysfunc(reverse(&s3_path.));
             %put NOTE: The trailing slash in the S3 path has been removed to facilitate proper path formation.;
          %end;
-         %let possible_extension = %sysfunc(scan("&htap.",1,"."));
+         %let possible_extension = %sysfunc(scan("%substr(&htap.,1,7)",1,"."));
+         %put &possible_extension.;
          %put %length(&possible_extension.);
-         %put %length(&htap.);
-         %if %length(&possible_extension.) = %length(&htap.) %then %do;
+         %put %length(%substr(&htap.,1,7));
+         %if %length(&possible_extension.) = %length(%substr(&htap.,1,7)) %then %do;
             /* kept blank for a do-nothing, but can change later*/;
          %end;
          %else %do;
@@ -448,10 +449,11 @@ Version: 1.1.0 (11DEC2026)
             %let htap=%sysfunc(reverse(&azure_path.));
             %put NOTE: The trailing slash in the Azure path has been removed to facilitate proper path formation.;
          %end;
-         %let possible_extension = %sysfunc(scan("&htap.",1,"."));
+         %let possible_extension = %sysfunc(scan("%substr(&htap.,1,7)",1,"."));
+         %put &possible_extension.;
          %put %length(&possible_extension.);
-         %put %length(&htap.);
-         %if %length(&possible_extension.) = %length(&htap.) %then %do;
+         %put %length(%substr(&htap.,1,7));
+         %if %length(&possible_extension.) = %length(%substr(&htap.,1,7)) %then %do;
             /* kept blank for a do-nothing, but can change later*/;
          %end;
          %else %do;

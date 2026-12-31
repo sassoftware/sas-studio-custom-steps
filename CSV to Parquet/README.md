@@ -110,7 +110,7 @@ This step is part of the `sas-studio-custom-steps` collection. Follow the reposi
 ## Change Log
 
 Reflects most recent update. For previous updates, refer detailed changelog [here](./extras/CHANGELOG.md).
-- Version: 1.1.0 (11DEC2026)
+- Version: 1.1.0 (31DEC2026)
     - Added option for ingest from Azure Blob Storage and Azure Data Lake Storage
 
 ---

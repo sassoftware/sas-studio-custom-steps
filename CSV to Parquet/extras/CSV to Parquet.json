@@ -54,13 +54,13 @@
                                 {
                                     "id"  : "s3_text_keys",
                                     "type": "text",
-                                    "text": "If you're selecting an S3 folder, please ensure the following credentials (at a minimum) to the S3 bucket are set upstream as environmental variables in advance:\n\n- AWS_ACCESS_KEY_ID\n- AWS_SECRET_ACCESS_KEY\n\n",
+                                    "text": "If you're selecting an S3 folder, please ensure the following credentials (at a minimum) to the S3 bucket are set upstream as environmental variables in advance:\n\n- AWS_ACCESS_KEY_ID\n- AWS_SECRET_ACCESS_KEY\n\nFor multiple files,include the full s3:// path until the folder level and specify the file pattern below. Do NOT include a wildcard pattern directly in the URI (use the filename field instead).",
                                     "visible": ""
                                 },
                                 {
                                     "id"  : "s3_path",
                                     "type": "textfield",
-                                    "label": "S3 bucket folder URI (for multiple files,include the full s3:// path until the folder level and specify the file pattern below):",
+                                    "label": "S3 bucket folder URI:",
                                     "required"   : false,
                                     "placeholder": "s3://some_random_bucket",
                                     "visible"    : ""
@@ -86,13 +86,13 @@
                                 {
                                     "id"  : "azure_text_keys",
                                     "type": "text",
-                                    "text": "If you're selecting an Azure blob storage container or ADLS folder, please ensure the appropriate Service Principalcredentials are set upstream as environmental variables in advance.",
+                                    "text": "If you're selecting an Azure blob storage container or ADLS folder, please ensure the appropriate Service Principal credentials are set upstream as environmental variables in advance.\n\nFor a folder with multiple files,include the full path until the folder level and specify the file pattern below. Do NOT include a wildcard pattern directly in the URI (use the filename field instead).",
                                     "visible": ""
                                 },
                                 {
                                     "id"  : "azure_path",
                                     "type": "textfield",
-                                    "label": "Fully Qualified Paths (starting with az:// or abfss://) for Azure blob storage container or ADLS folder URI (for a folder with multiple files,include the full path until the folder level and specify the file pattern below):",
+                                    "label": "Fully Qualified Paths (starting with az:// or azure://) for Azure blob storage container or ADLS folder URI:",
                                     "required"   : false,
                                     "placeholder": "az://<random_storage_account>.blob.core.windows.net/<random_container>/path/to/file.parquet",
                                     "visible"    : ""
@@ -289,7 +289,7 @@
                                 {
                                     "id"  : "version_text",
                                     "type": "text",
-                                    "text": "Version: 1.1.0 (11DEC2026)\nContact: Sundaresh Sankaran (Sundaresh.Sankaran@sas.com)"
+                                    "text": "Version: 1.1.0 (31DEC2026)\nContact: Sundaresh Sankaran (Sundaresh.Sankaran@sas.com)"
                                 }
                             ]
                         }
