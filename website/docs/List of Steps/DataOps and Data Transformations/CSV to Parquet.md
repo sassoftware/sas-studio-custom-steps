@@ -8,7 +8,7 @@
 
 :::info[Features]
 1. Ingest CSV with or without headers.
-2. Ingest CSV from 3 source areas: SAS Server, S3 buckets and URLs
+2. Ingest CSV from 4 source areas: SAS Server, S3 buckets, Azure Blob / ADLS and URLs
 3. Save to Parquet on file system.
 4. Save rejected records for downstream exception code if needed.
 5. Unify multiple schemas if required
@@ -68,21 +68,30 @@ Important - check the following prerequisites for S3
   and if you're using short-term tokens for the session, 
   - AWS_SESSION_TOKEN
 
-  A standard way is to set options through option set=VAR=VALUE; SAS statements. Refer this [page](https://github.com/sassoftware/sas-studio-custom-steps/tree/main/CSV%20to%20Parquet/extras/AWS_Credentials.md) for more details.
+  A standard way is to set options through option set=VAR=VALUE; SAS statements. Refer this [page](./extras/AWS_Credentials.md) for more details.
+
+#### Azure Bucket Options:
+==========================
+
+5. Azure Blob Storage options: Provide the fully qualified path to your file or folder containing CSVs in Azure Blob Storage or ADLS.
+
+Access to Azure resources is authenticated using Service Principal credentials made available to the credential chain. One way is to define environmental variables like AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_CLIENT_SECRET upstream.
+
+Read [this](./extras/Azure_Blob_Credentials.md#environment-variables-for-the-azure-credential-chain) for more.
 
 #### URL (file hosted on the web) options:
 ============================
 
-5. URL path (text field): Provide the full path to a single CSV file on the web.  Do not include a glob (*) pattern. The CSV file pattern field is automatically hidden when you use this option.
+6. URL path (text field): Provide the full path to a single CSV file on the web.  Do not include a glob (*) pattern. The CSV file pattern field is automatically hidden when you use this option.
 
 ----
 
-6. File pattern (text field, default *.csv): A glob pattern which may include wildcards describing source CSV files
+7. File pattern (text field, default *.csv): A glob pattern which may include wildcards describing source CSV files
 
-7. CSV first line has headers (checkbox, optional): indicate whether the first row of the CSV file contains column headers. Enabled by default.
+8. CSV first line has headers (checkbox, optional): indicate whether the first row of the CSV file contains column headers. Enabled by default.
 
 
-### Target Parameters 
+### Output Parameters 
 
 1. Output folder path (folder selector, required): select the destination folder location on the SAS server (filesystem) where the output Parquet file will be stored. Note: please select folders on the SAS Server and not SAS Content. 
 2. Output Parquet file name (text field, required): specify the name or prefix for the output Parquet file (no need to provide the .parquet extension). 
@@ -92,12 +101,13 @@ Important - check the following prerequisites for S3
 6. Ignore Errors (checkbox, default false): skip rows that cause parsing or casting errors 
 7. Combine multiple file schemas (checkbox, default false): whether to combine multiple schemas based on column names - this corresponds to union_by_name in the DuckDB read_csv() function.
 
+
 ---
 ## References 
 1. [Writing Parquet files using DuckDB](https://duckdb.org/docs/2.0/data/parquet/overview)
 2. [Reading CSV using DuckDB](https://duckdb.org/docs/2.0/guides/file_formats/csv_import)
 3. [SAS/Access Interface to DuckDB](https://go.documentation.sas.com/doc/en/pgmsascdc/v_080/acreldb/p1fekl0cwbnzcmn1026kzjequme4.htm)
-
+4. [DuckDB Azure Extension](https://duckdb.org/docs/2.0/core_extensions/azure)
 ---
 ## Installation & Notes
 
@@ -106,9 +116,9 @@ This step is part of the `sas-studio-custom-steps` collection. Follow the reposi
 ---
 ## Change Log
 
-Reflects most recent update. For previous updates, refer detailed changelog [here](https://github.com/sassoftware/sas-studio-custom-steps/tree/main/CSV%20to%20Parquet/extras/CHANGELOG.md).
-- Version: 1.0.0 (23NOV2026)
-    - Version 1.0.0 with multiple source options, read options and target specification.
+Reflects most recent update. For previous updates, refer detailed changelog [here](./extras/CHANGELOG.md).
+- Version: 1.1.0 (31DEC2026)
+    - Added option for ingest from Azure Blob Storage and Azure Data Lake Storage
 
 ---
 ## Contact
